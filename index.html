@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JASMINE LAUNDRY | Cepat & Bersih</title>
+
+<!-- Fonts & Bootstrap -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+:root{
+    --gold:#FFD700;
+    --black:#000;
+    --dark:#111;
+}
+
+body{
+    font-family:'Roboto',sans-serif;
+    background:var(--black);
+    color:var(--gold);
+}
+
+/* Navbar */
+.navbar{
+    background:#000;
+    border-bottom:2px solid var(--gold);
+}
+.navbar a{color:var(--gold)!important}
+
+/* Sections */
+.section{
+    padding:70px 0;
+}
+.hero{
+    text-align:center;
+    padding:120px 0;
+    border-bottom:2px solid var(--gold);
+}
+.hero h1{font-size:3rem;font-weight:700}
+
+/* Cards */
+.service-card, .pricing-box{
+    background:var(--dark);
+    border:1px solid var(--gold);
+    border-radius:12px;
+    padding:25px;
+    text-align:center;
+}
+.service-card svg{
+    width:50px;
+    height:50px;
+    stroke:var(--gold);
+    margin-bottom:10px;
+}
+
+/* Button */
+.btn-gold{
+    background:var(--gold);
+    color:#000;
+    font-weight:700;
+}
+.btn-gold:hover{background:#FFC107}
+
+/* Floating WA */
+.wa-float{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    color:white;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    z-index:999;
+    box-shadow:0 5px 15px rgba(0,0,0,.4);
+}
+.wa-float:hover{opacity:.9}
+
+/* Footer */
+footer{
+    border-top:2px solid var(--gold);
+    padding:20px;
+    text-align:center;
+}
+iframe{border-radius:12px}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+<div class="container">
+<a class="navbar-brand" href="#">JASMINE LAUNDRY</a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div id="nav" class="collapse navbar-collapse">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#home">Beranda</a></li>
+<li class="nav-item"><a class="nav-link" href="#services">Layanan</a></li>
+<li class="nav-item"><a class="nav-link" href="#pricing">Harga</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- Hero -->
+<section id="home" class="hero">
+<div class="container">
+<h1>JASMINE LAUNDRY</h1>
+<p>Laundry cepat, bersih, dan terpercaya</p>
+<a href="#contact" class="btn btn-gold">Pesan Sekarang</a>
+</div>
+</section>
+
+<!-- Services -->
+<section id="services" class="section">
+<div class="container">
+<h2 class="text-center mb-5">Layanan Kami</h2>
+<div class="row g-4">
+<div class="col-md-4">
+<div class="service-card">
+<h5>Cuci Lipat</h5>
+<p>Pakaian rapi & wangi</p>
+</div>
+</div>
+<div class="col-md-4">
+<div class="service-card">
+<h5>Cuci Setrika</h5>
+<p>Siap pakai tanpa repot</p>
+</div>
+</div>
+<div class="col-md-4">
+<div class="service-card">
+<h5>Setrika</h5>
+<p>Hasil rapi maksimal</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing" class="section">
+<div class="container">
+<h2 class="text-center mb-4">Daftar Harga</h2>
+<div class="pricing-box">
+<table class="table table-dark table-borderless">
+<tr><td>Cuci Lipat</td><td>Rp 9.000/kg</td></tr>
+<tr><td>Cuci Setrika</td><td>Rp 12.000/kg</td></tr>
+<tr><td>Setrika</td><td>Rp 5.000/kg</td></tr>
+<tr><td><strong>Paket Lengkap</strong></td><td><strong>Rp 22.000/kg</strong></td></tr>
+</table>
+</div>
+</div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="section">
+<div class="container">
+<h2 class="text-center mb-4">Lokasi & Kontak</h2>
+
+<!-- Google Maps -->
+<div class="mb-4">
+<iframe 
+src="https://www.google.com/maps?q=LATITUDE,LONGITUDE&output=embed"
+width="100%" height="350" loading="lazy"></iframe>
+</div>
+
+<form id="orderForm">
+<input class="form-control mb-3" id="name" placeholder="Nama" required>
+<input class="form-control mb-3" id="address" placeholder="Alamat" required>
+<textarea class="form-control mb-3" id="notes" placeholder="Catatan" required></textarea>
+<button class="btn btn-gold w-100">Kirim via WhatsApp</button>
+</form>
+</div>
+</section>
+
+<footer>
+<p>© 2024 JASMINE LAUNDRY</p>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a class="wa-float" href="https://wa.me/6285801065455" target="_blank">💬</a>
+
+<script>
+document.getElementById('orderForm').addEventListener('submit',e=>{
+e.preventDefault();
+const msg=`Nama: ${name.value}%0AAlamat: ${address.value}%0ACatatan: ${notes.value}`;
+window.open(`https://wa.me/6285801065455?text=${msg}`);
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
